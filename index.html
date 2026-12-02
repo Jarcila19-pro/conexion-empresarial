@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="Conexión Empresarial · 3 de diciembre · Edificio PRANHA EMPRESARIAL. Participa en el quiz y comparte tu opinión.">
+  <title>Conexión Empresarial | Quiz y encuesta</title>
+  <style>
+    :root {
+      --bg: #f2f5fb;
+      --card: #ffffff;
+      --ink: #1c2b3a;
+      --muted: #5c6b7a;
+      --line: #dce3ec;
+      --brand: #2f5fd0;
+      --brand-dark: #1f449e;
+      --ok: #1d7a4d;
+      --ok-bg: #e8f6ee;
+      --bad: #b53434;
+      --bad-bg: #fdecec;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #eaf0fb 0%, var(--bg) 45%, #eef2f7 100%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 32px 16px;
+    }
+
+    .quiz {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.16) 0, rgba(255, 255, 255, 0) 42%),
+        linear-gradient(140deg, #17327a 0%, #2f5fd0 58%, #4a7ef0 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 40px 36px 30px;
+      margin-bottom: 34px;
+      box-shadow: 0 20px 44px rgba(23, 50, 122, 0.24);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      bottom: -120px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    .hero .etiqueta {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero .bajada {
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 1.05rem;
+      max-width: 660px;
+      margin: 0;
+    }
+
+    .hero-datos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 26px 0 22px;
+    }
+
+    .hero-dato {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .hero-dato svg {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      color: #cfe0ff;
+    }
+
+    .hero-dato strong {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .hero-dato span {
+      display: block;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 0.86rem;
+      margin-top: 2px;
+    }
+
+    .hero-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: inherit;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.1s, border-color 0.15s;
+    }
+
+    .boton:active { transform: translateY(1px); }
+
+    .boton:focus-visible {
+      outline: 3px solid rgba(47, 95, 208, 0.4);
+      outline-offset: 2px;
+    }
+
+    .hero .primario {
+      background: #fff;
+      color: var(--brand-dark);
+    }
+
+    .hero .primario:hover { background: #eaf1ff; }
+
+    .hero .secundario {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .hero .secundario:hover { background: rgba(255, 255, 255, 0.12); }
+
+    .redes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .red {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 8px 12px;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .red:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .red svg {
+      width: 16px;
+      height: 16px;
+      flex: none;
+    }
+
+    .seccion-cabecera {
+      text-align: center;
+      margin: 0 0 20px;
+    }
+
+    .seccion-cabecera h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      margin: 0 0 6px;
+    }
+
+    .seccion-cabecera .bajada {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 620px) {
+      .hero {
+        padding: 30px 22px 24px;
+        border-radius: 18px;
+      }
+
+      .hero-datos { grid-template-columns: 1fr; }
+      .hero-acciones .boton { width: 100%; }
+    }
+
+    .etiqueta {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: #e3ebff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 4vw, 2.35rem);
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .bajada {
+      color: var(--muted);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .progreso {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pregunta {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(31, 68, 158, 0.06);
+    }
+
+    .pregunta fieldset {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .numero {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+
+    .bloque {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brand-dark);
+      margin: 30px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #d6e0f5;
+    }
+
+    .enunciado {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+
+    .opciones {
+      display: grid;
+      gap: 10px;
+    }
+
+    .opcion {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.15s;
+    }
+
+    .opcion:hover {
+      border-color: #a9bce8;
+      background: #f7faff;
+    }
+
+    .opcion:has(input:focus-visible) {
+      outline: 3px solid rgba(47, 95, 208, 0.35);
+      outline-offset: 2px;
+    }
+
+    .opcion input {
+      margin: 4px 0 0;
+      accent-color: var(--brand);
+      flex: none;
+    }
+
+    .opcion.correcta {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .opcion.incorrecta {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+    }
+
+    .opcion.incorrecta input { accent-color: var(--bad); }
+
+    .explicacion {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border-left: 4px solid var(--brand);
+      background: #f4f7fd;
+      color: #34455a;
+      font-size: 0.95rem;
+    }
+
+    .explicacion strong { color: var(--ink); }
+
+    [hidden] { display: none !important; }
+
+    .controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 26px 0 0;
+    }
+
+    button {
+      font: inherit;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 12px 22px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    button:active { transform: translateY(1px); }
+
+    button:focus-visible {
+      outline: 3px solid rgba(47, 95, 208, 0.4);
+      outline-offset: 2px;
+    }
+
+    .primario { background: var(--brand); color: #fff; }
+    .primario:hover { background: var(--brand-dark); }
+    .secundario { background: #fff; color: var(--brand); border-color: var(--line); }
+    .secundario:hover { background: #f7faff; }
+
+    .resultado {
+      margin-top: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 8px 24px rgba(31, 68, 158, 0.06);
+    }
+
+    .resultado h2 { margin: 0 0 6px; font-size: 1.25rem; }
+    .resultado p { margin: 0; color: var(--muted); }
+
+    .envio {
+      margin-top: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px rgba(31, 68, 158, 0.06);
+    }
+
+    .envio h2 { margin: 0 0 4px; font-size: 1.25rem; }
+    .envio .ayuda { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; }
+
+    .campos {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .campo { display: grid; gap: 6px; }
+    .campo label, .campo legend { font-weight: 700; font-size: 0.92rem; }
+
+    .campo input[type="text"],
+    .campo input[type="tel"],
+    .campo input[type="email"],
+    .campo textarea {
+      font: inherit;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .campo textarea { min-height: 96px; resize: vertical; }
+    .contador { margin: 0; text-align: right; color: var(--muted); font-size: 0.8rem; }
+
+    .campo input:focus-visible,
+    .campo textarea:focus-visible {
+      outline: 3px solid rgba(47, 95, 208, 0.3);
+      outline-offset: 1px;
+    }
+
+    .campo-completo { grid-column: 1 / -1; }
+
+    .estrellas { grid-column: 1 / -1; border: 0; margin: 0; padding: 0; }
+    .estrellas-opciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+    .estrella {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 1.4rem;
+      color: #c3ccd8;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .estrella input {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .estrella:has(input:checked) {
+      color: #d99a00;
+      border-color: #e8b400;
+      background: #fff9e8;
+    }
+
+    .estrella:has(input:focus-visible) {
+      outline: 3px solid rgba(47, 95, 208, 0.35);
+      outline-offset: 2px;
+    }
+
+    .nota { margin: 10px 0 0; color: var(--muted); font-size: 0.82rem; }
+    .estado { margin: 14px 0 0; font-weight: 600; }
+    .estado.ok { color: var(--ok); }
+    .estado.error { color: var(--bad); }
+
+    .datos {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f6f8fc;
+      border: 1px dashed #c8d3e6;
+      border-radius: 10px;
+    }
+
+    .datos p { margin: 0 0 10px; color: var(--muted); font-size: 0.88rem; }
+    .datos pre {
+      margin: 10px 0 0;
+      max-height: 220px;
+      overflow: auto;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .organizador {
+      margin-top: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 8px 24px rgba(31, 68, 158, 0.06);
+    }
+
+    .organizador h2 { margin: 0 0 4px; font-size: 1.25rem; }
+    .listado { margin-top: 16px; overflow-x: auto; }
+    .listado table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .listado th, .listado td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .listado th {
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .enlace {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--brand);
+      font: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .envio,
+    .organizador,
+    #quiz { scroll-margin-top: 24px; }
+
+    .pie {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 26px;
+    }
+
+    .pie p { margin: 0 0 8px; }
+
+    .pie-redes a {
+      color: var(--brand);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .pie-redes a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="quiz">
+    <header class="hero">
+      <span class="etiqueta">Conexión Empresarial · 3 de diciembre</span>
+      <h1>Conexión Empresarial</h1>
+      <p class="bajada">Una jornada para enriquecernos con información valiosa que todo empresario o empleado debe tener presente para hacer cumplir sus deberes y derechos. Además, finanzas y ventas.</p>
+
+      <div class="hero-datos">
+        <div class="hero-dato">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 11h18"></path>
+          </svg>
+          <div>
+            <strong>Jueves 3 de diciembre</strong>
+            <span>6:30 p. m.</span>
+          </div>
+        </div>
+        <div class="hero-dato">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"></path>
+            <circle cx="12" cy="10" r="2.5"></circle>
+          </svg>
+          <div>
+            <strong>Edificio PRANHA EMPRESARIAL</strong>
+            <span>Evento presencial</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-acciones">
+        <a class="boton primario" href="#encuesta">Responder la encuesta</a>
+        <a class="boton secundario" href="#quiz">Hacer el quiz</a>
+      </div>
+
+      <div class="redes" aria-label="Redes sociales">
+        <a class="red" href="https://www.instagram.com/teclook__/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.4.36 1 .42 2.2.07 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.4.17-1 .36-2.2.42-1.3.07-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42a3.8 3.8 0 0 1-1.38-.9 3.8 3.8 0 0 1-.9-1.38c-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.52.01-4.76.07-.9.04-1.39.19-1.72.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.33-.28.82-.32 1.72C3.39 9.1 3.38 9.47 3.38 12s.01 2.9.07 4.14c.04.9.19 1.39.32 1.72.17.43.37.74.69 1.06.32.32.63.52 1.06.69.33.13.82.28 1.72.32 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.39-.19 1.72-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.33.28-.82.32-1.72.06-1.24.07-1.61.07-4.14s-.01-2.9-.07-4.14c-.04-.9-.19-1.39-.32-1.72a2 2 0 0 0-.69-1.06 2 2 0 0 0-1.06-.69c-.33-.13-.82-.28-1.72-.32C15.52 4.01 15.15 4 12 4Zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.1-.95a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg>
+          Teclook
+        </a>
+        <a class="red" href="https://www.instagram.com/agroup.campo?igsh=MXV5MDZzeDRvbjViNQ==" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.4.36 1 .42 2.2.07 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.4.17-1 .36-2.2.42-1.3.07-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42a3.8 3.8 0 0 1-1.38-.9 3.8 3.8 0 0 1-.9-1.38c-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.52.01-4.76.07-.9.04-1.39.19-1.72.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.33-.28.82-.32 1.72C3.39 9.1 3.38 9.47 3.38 12s.01 2.9.07 4.14c.04.9.19 1.39.32 1.72.17.43.37.74.69 1.06.32.32.63.52 1.06.69.33.13.82.28 1.72.32 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.39-.19 1.72-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.33.28-.82.32-1.72.06-1.24.07-1.61.07-4.14s-.01-2.9-.07-4.14c-.04-.9-.19-1.39-.32-1.72a2 2 0 0 0-.69-1.06 2 2 0 0 0-1.06-.69c-.33-.13-.82-.28-1.72-.32C15.52 4.01 15.15 4 12 4Zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.1-.95a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg>
+          Agroup
+        </a>
+        <a class="red" href="https://www.instagram.com/jplegalempresarial?bqrl=Y2tnMnRkODBsaHFp" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.4.36 1 .42 2.2.07 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.4.17-1 .36-2.2.42-1.3.07-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42a3.8 3.8 0 0 1-1.38-.9 3.8 3.8 0 0 1-.9-1.38c-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.52.01-4.76.07-.9.04-1.39.19-1.72.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.33-.28.82-.32 1.72C3.39 9.1 3.38 9.47 3.38 12s.01 2.9.07 4.14c.04.9.19 1.39.32 1.72.17.43.37.74.69 1.06.32.32.63.52 1.06.69.33.13.82.28 1.72.32 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.39-.19 1.72-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.33.28-.82.32-1.72.06-1.24.07-1.61.07-4.14s-.01-2.9-.07-4.14c-.04-.9-.19-1.39-.32-1.72a2 2 0 0 0-.69-1.06 2 2 0 0 0-1.06-.69c-.33-.13-.82-.28-1.72-.32C15.52 4.01 15.15 4 12 4Zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.1-.95a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg>
+          JP Legal Empresarial
+        </a>
+        <a class="red" href="https://www.instagram.com/soy_gabrielrico/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.4.36 1 .42 2.2.07 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.4.17-1 .36-2.2.42-1.3.07-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42a3.8 3.8 0 0 1-1.38-.9 3.8 3.8 0 0 1-.9-1.38c-.17-.4-.36-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.4-.17 1-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.52.01-4.76.07-.9.04-1.39.19-1.72.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.33-.28.82-.32 1.72C3.39 9.1 3.38 9.47 3.38 12s.01 2.9.07 4.14c.04.9.19 1.39.32 1.72.17.43.37.74.69 1.06.32.32.63.52 1.06.69.33.13.82.28 1.72.32 1.24.06 1.61.07 4.76.07s3.52-.01 4.76-.07c.9-.04 1.39-.19 1.72-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.33.28-.82.32-1.72.06-1.24.07-1.61.07-4.14s-.01-2.9-.07-4.14c-.04-.9-.19-1.39-.32-1.72a2 2 0 0 0-.69-1.06 2 2 0 0 0-1.06-.69c-.33-.13-.82-.28-1.72-.32C15.52 4.01 15.15 4 12 4Zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.1-.95a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg>
+          Gabriel Rico Cano
+        </a>
+      </div>
+    </header>
+
+    <section id="quiz">
+      <div class="seccion-cabecera">
+        <span class="etiqueta">Quiz de la audiencia</span>
+        <h2>Preguntas de opción múltiple</h2>
+        <p class="bajada">Lee cada caso, elige la respuesta correcta y comprueba tu resultado.</p>
+        <p class="progreso" id="progreso"></p>
+      </div>
+
+      <form id="formulario" autocomplete="off">
+      <div id="lista">
+<h2 class="bloque">Contrato laboral vs. prestación de servicios</h2>
+
+        <article class="pregunta" id="pregunta-0">
+          <fieldset>
+            <legend class="numero">Pregunta 1</legend>
+            <p class="enunciado">Carolina, contadora externa, atiende a cinco empresas, usa su propio software y fija su agenda. Cada mes se reúne con el gerente de una de ellas para acordar fechas de entrega y revisar avances. ¿Qué contrato le corresponde con esa empresa?</p>
+            <div class="opciones">
+              <label class="opcion" data-opcion="0">
+                <input type="radio" name="p0" value="0">
+                <span><strong>A)</strong> Contrato de trabajo, porque se reúne periódicamente con el gerente.</span>
+              </label>
+              <label class="opcion" data-opcion="1">
+                <input type="radio" name="p0" value="1">
+                <span><strong>B)</strong> Prestación de servicios, porque reunirse para coordinar entregas no es subordinación.</span>
+              </label>
+              <label class="opcion" data-opcion="2">
+                <input type="radio" name="p0" value="2">
+                <span><strong>C)</strong> Contrato de trabajo, porque recibe un pago mensual.</span>
+              </label>
+              <label class="opcion" data-opcion="3">
+                <input type="radio" name="p0" value="3">
+                <span><strong>D)</strong> Cualquiera de los dos, según el nombre que las partes le pongan al contrato.</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="explicacion" id="explicacion-0" hidden>
+            <strong>Respuesta correcta: B.</strong> Carolina actúa con autonomía: atiende varios clientes, usa sus propias herramientas y decide su agenda. Coordinar entregas con el gerente es propio de la prestación de servicios, no de la subordinación. Tampoco el pago mensual ni el nombre del contrato cambian su naturaleza.
+          </div>
+        </article>
+
+        <article class="pregunta" id="pregunta-1">
+          <fieldset>
+            <legend class="numero">Pregunta 2</legend>
+            <p class="enunciado">Una empresa firma un contrato de «prestación de servicios» con una persona que cumple horario fijo, recibe órdenes sobre cómo hacer cada tarea y trabaja con los equipos de la empresa. Si surge una demanda, ¿qué pesa más?</p>
+            <div class="opciones">
+              <label class="opcion" data-opcion="0">
+                <input type="radio" name="p1" value="0">
+                <span><strong>A)</strong> Lo que dice el contrato firmado, porque las partes lo acordaron libremente.</span>
+              </label>
+              <label class="opcion" data-opcion="1">
+                <input type="radio" name="p1" value="1">
+                <span><strong>B)</strong> Lo que ocurrió en la práctica: por la primacía de la realidad (art. 53 de la Constitución) puede declararse un contrato de trabajo.</span>
+              </label>
+              <label class="opcion" data-opcion="2">
+                <input type="radio" name="p1" value="2">
+                <span><strong>C)</strong> Lo que decida la DIAN al revisar las facturas del contratista.</span>
+              </label>
+              <label class="opcion" data-opcion="3">
+                <input type="radio" name="p1" value="3">
+                <span><strong>D)</strong> Nada, porque la persona perdió el derecho a reclamar al firmar un contrato civil.</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="explicacion" id="explicacion-1" hidden>
+            <strong>Respuesta correcta: B.</strong> La primacía de la realidad (art. 53 de la Constitución Política) hace prevalecer lo que sucede en la ejecución del contrato sobre su forma o denominación. Horario fijo, órdenes sobre la forma de trabajar y uso de equipos de la empresa son indicios de subordinación, por lo que puede declararse un contrato de trabajo.
+          </div>
+        </article>
+
+<h2 class="bloque">Cómo escalar tu empresa y negociar con clientes</h2>
+
+        <article class="pregunta" id="pregunta-2">
+          <fieldset>
+            <legend class="numero">Pregunta 3</legend>
+            <p class="enunciado">¿Cuál es la condición más importante antes de intentar escalar una empresa de servicios?</p>
+            <div class="opciones">
+              <label class="opcion" data-opcion="0">
+                <input type="radio" name="p2" value="0">
+                <span><strong>A)</strong> Contratar más personal lo antes posible para atender más clientes.</span>
+              </label>
+              <label class="opcion" data-opcion="1">
+                <input type="radio" name="p2" value="1">
+                <span><strong>B)</strong> Invertir primero en publicidad para aumentar las ventas.</span>
+              </label>
+              <label class="opcion" data-opcion="2">
+                <input type="radio" name="p2" value="2">
+                <span><strong>C)</strong> Tener procesos documentados y repetibles que funcionen sin depender del dueño.</span>
+              </label>
+              <label class="opcion" data-opcion="3">
+                <input type="radio" name="p2" value="3">
+                <span><strong>D)</strong> Bajar los precios para captar más volumen de clientes.</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="explicacion" id="explicacion-2" hidden>
+            <strong>Respuesta correcta: C.</strong> Escalar es crecer sin que los costos y el caos crezcan al mismo ritmo. Si el negocio depende de que el dueño lo haga todo, más ventas solo significan más desorden. Con procesos claros y repetibles, cada nuevo cliente se atiende con la misma calidad y el equipo puede crecer de forma ordenada. Contratar, pautar o bajar precios sin esa base amplifica los problemas en lugar de resolverlos.
+          </div>
+        </article>
+
+        <article class="pregunta" id="pregunta-3">
+          <fieldset>
+            <legend class="numero">Pregunta 4</legend>
+            <p class="enunciado">Un cliente potencial dice: «Tu propuesta me parece muy cara». ¿Cuál es la mejor primera reacción?</p>
+            <div class="opciones">
+              <label class="opcion" data-opcion="0">
+                <input type="radio" name="p3" value="0">
+                <span><strong>A)</strong> Ofrecer de inmediato un descuento para no perder la venta.</span>
+              </label>
+              <label class="opcion" data-opcion="1">
+                <input type="radio" name="p3" value="1">
+                <span><strong>B)</strong> Preguntar qué está comparando y qué resultado espera, para reencuadrar la conversación en torno al valor.</span>
+              </label>
+              <label class="opcion" data-opcion="2">
+                <input type="radio" name="p3" value="2">
+                <span><strong>C)</strong> Defender el precio explicando cuánto cuestan tus costos internos.</span>
+              </label>
+              <label class="opcion" data-opcion="3">
+                <input type="radio" name="p3" value="3">
+                <span><strong>D)</strong> Terminar la reunión y darle tiempo para que lo piense.</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="explicacion" id="explicacion-3" hidden>
+            <strong>Respuesta correcta: B.</strong> «Caro» casi nunca es solo un tema de precio: suele ser una percepción de valor, una comparación con otra oferta o una duda sobre el resultado. Hacer preguntas permite entender la objeción real y mostrar cómo tu servicio resuelve su problema. Descontar de inmediato debilita tu posición y tu margen, y hablar de tus costos no le importa al cliente: a él le importan sus resultados.
+          </div>
+        </article>
+
+<h2 class="bloque">Cómo funciona el flujo de caja</h2>
+
+        <article class="pregunta" id="pregunta-4">
+          <fieldset>
+            <legend class="numero">Pregunta 5</legend>
+            <p class="enunciado">II. Pregunta 1. Un negocio factura $100 millones en ventas y paga $70 millones en costos y gastos. Sus clientes pagan a 90 días, así que en el mes solo le entraron $40 millones. ¿Cuál es su situación?</p>
+            <div class="opciones">
+              <label class="opcion" data-opcion="0">
+                <input type="radio" name="p4" value="0">
+                <span><strong>A)</strong> No tiene utilidad, porque todavía no ha cobrado todas sus ventas.</span>
+              </label>
+              <label class="opcion" data-opcion="1">
+                <input type="radio" name="p4" value="1">
+                <span><strong>B)</strong> Tiene utilidad de $30 millones y también $30 millones disponibles en el banco.</span>
+              </label>
+              <label class="opcion" data-opcion="2">
+                <input type="radio" name="p4" value="2">
+                <span><strong>C)</strong> Tiene utilidad contable de $30 millones, pero en caja le faltan $30 millones.</span>
+              </label>
+              <label class="opcion" data-opcion="3">
+                <input type="radio" name="p4" value="3">
+                <span><strong>D)</strong> Tiene pérdida contable de $30 millones, porque en caja salió más de lo que entró.</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="explicacion" id="explicacion-4" hidden>
+            <strong>Respuesta correcta: C.</strong> La utilidad contable se calcula con lo facturado menos los costos y gastos del periodo: $100 - $70 = $30 millones, sin importar cuándo se cobre. El flujo de caja es distinto: en el mes entraron $40 millones y salieron $70 millones, por lo que al negocio le faltan $30 millones en caja. Vender no es lo mismo que cobrar.
+          </div>
+        </article>
+
+        <article class="pregunta" id="pregunta-5">
+          <fieldset>
+            <legend class="numero">Pregunta 6</legend>
+            <p class="enunciado">II. Pregunta 2. En el ejemplo de tres meses, diciembre es el mes en que más se cobra ($90 millones), pero el negocio cierra con el saldo más bajo ($5 millones). ¿Por qué?</p>
+            <div class="opciones">
+              <label class="opcion" data-opcion="0">
+                <input type="radio" name="p5" value="0">
+                <span><strong>A)</strong> Porque en diciembre coinciden la prima, impuestos más altos y las cuotas fijas, y los pagos del mes ($99 millones) superan a los cobros ($90 millones).</span>
+              </label>
+              <label class="opcion" data-opcion="1">
+                <input type="radio" name="p5" value="1">
+                <span><strong>B)</strong> Porque en diciembre los clientes dejaron de pagar y los cobros bajaron frente a noviembre.</span>
+              </label>
+              <label class="opcion" data-opcion="2">
+                <input type="radio" name="p5" value="2">
+                <span><strong>C)</strong> Porque los impuestos solo se pagan en diciembre y el resto del año no hay salidas por ese concepto.</span>
+              </label>
+              <label class="opcion" data-opcion="3">
+                <input type="radio" name="p5" value="3">
+                <span><strong>D)</strong> Porque el saldo final no depende de los pagos del mes, sino de lo que se vendió.</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="explicacion" id="explicacion-5" hidden>
+            <strong>Respuesta correcta: A.</strong> El saldo de caja depende de los cobros menos los pagos de cada mes, no solo de lo que se facturó. En diciembre se cobraron $90 millones, pero se pagaron $99 millones: prima, impuestos más altos y cuotas fijas se concentraron en ese mes. Por eso, siendo el mes de mayores cobros, terminó con el saldo más bajo.
+          </div>
+        </article>
+      </div>
+
+      <div class="controles">
+        <button type="submit" class="primario">Comprobar respuestas</button>
+        <button type="button" class="secundario" id="reiniciar">Reiniciar</button>
+      </div>
+      </form>
+    </section>
+
+    <section class="resultado" id="resultado" aria-live="polite" hidden>
+      <h2 id="resultado-titulo"></h2>
+      <p id="resultado-texto"></p>
+    </section>
+
+    <section class="envio" id="encuesta">
+      <span class="etiqueta">Tu opinión</span>
+      <h2>Encuesta de satisfacción</h2>
+      <p class="ayuda">Cuéntanos cómo te fue en Conexión Empresarial. Tus respuestas nos ayudan a preparar mejores encuentros para la comunidad.</p>
+
+      <form id="formulario-envio">
+        <div class="campos">
+          <div class="campo">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="campo">
+            <label for="numero">Número de celular *</label>
+            <input type="tel" id="numero" name="numero" placeholder="300 000 0000" inputmode="tel" required>
+          </div>
+          <div class="campo">
+            <label for="correo">Correo (opcional)</label>
+            <input type="email" id="correo" name="correo" placeholder="tu@correo.com">
+          </div>
+          <fieldset class="estrellas">
+            <legend>¿Cómo calificarías esta actividad?</legend>
+            <div class="estrellas-opciones">
+              <label class="estrella" title="1 de 5"><input type="radio" name="calificacion" value="1" required>★</label>
+              <label class="estrella" title="2 de 5"><input type="radio" name="calificacion" value="2" required>★</label>
+              <label class="estrella" title="3 de 5"><input type="radio" name="calificacion" value="3" required>★</label>
+              <label class="estrella" title="4 de 5"><input type="radio" name="calificacion" value="4" required>★</label>
+              <label class="estrella" title="5 de 5"><input type="radio" name="calificacion" value="5" required>★</label>
+            </div>
+          </fieldset>
+          <div class="campo campo-completo">
+            <label for="mejora">¿Qué podemos mejorar para los próximos eventos? *</label>
+            <textarea id="mejora" name="mejora" maxlength="500" required placeholder="Temas, formatos, horarios, invitados, dinámicas..."></textarea>
+            <p class="contador" id="contador">0 / 500 caracteres</p>
+          </div>
+        </div>
+
+        <div class="controles">
+          <button type="submit" class="primario">Enviar respuestas y comentarios</button>
+          <button type="button" class="secundario" id="descargar-encuesta">Descargar respuestas (CSV)</button>
+          <button type="button" class="secundario" id="ver-organizador-encuesta">Ver respuestas guardadas</button>
+        </div>
+
+        <p class="nota">Tus respuestas también quedan guardadas en este dispositivo. Si se usa el respaldo por correo, revisa Gmail (también Spam/Promociones) y confirma el correo de FormSubmit la primera vez.</p>
+
+        <p class="estado" id="estado" role="status" aria-live="polite" hidden></p>
+
+        <div class="datos" id="datos" hidden>
+          <p>Vista previa de lo que se envió:</p>
+          <pre id="datos-json"></pre>
+          <button type="button" class="secundario" id="copiar">Copiar respuestas</button>
+          <button type="button" class="secundario" id="descargar">Descargar CSV</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="organizador" id="organizador" hidden>
+      <h2>Panel del organizador</h2>
+      <p class="ayuda">Respuestas guardadas en este dispositivo: <strong id="total-guardadas">0</strong>. Al final del evento, exporta el CSV.</p>
+      <div class="controles">
+        <button type="button" class="primario" id="exportar-todas">Exportar todas (CSV)</button>
+        <button type="button" class="secundario" id="borrar-todas">Borrar todo</button>
+        <a class="boton secundario" id="abrir-hoja" href="#" target="_blank" rel="noopener" hidden>Abrir hoja de respuestas</a>
+      </div>
+      <div class="listado" id="lista-guardadas"></div>
+    </section>
+
+    <footer class="pie">
+      <p class="pie-redes">
+        <a href="https://www.instagram.com/teclook__/" target="_blank" rel="noopener">Teclook</a>
+        &nbsp;·&nbsp;
+        <a href="https://www.instagram.com/agroup.campo?igsh=MXV5MDZzeDRvbjViNQ==" target="_blank" rel="noopener">Agroup</a>
+        &nbsp;·&nbsp;
+        <a href="https://www.instagram.com/jplegalempresarial?bqrl=Y2tnMnRkODBsaHFp" target="_blank" rel="noopener">JP Legal Empresarial</a>
+        &nbsp;·&nbsp;
+        <a href="https://www.instagram.com/soy_gabrielrico/" target="_blank" rel="noopener">Gabriel Rico Cano</a>
+      </p>
+      <p>
+        <button type="button" class="enlace" id="ver-organizador">Área del organizador</button>
+        &nbsp;·&nbsp; Conexión Empresarial · 3 de diciembre de 2026.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // Destino principal: Web App de Google Sheets (las respuestas quedan en una hoja visible).
+    // Pega aquí la URL que te da Apps Script al implementar el archivo hoja-de-respuestas.gs.
+    // Si la dejas vacía, se usa FormSubmit como respaldo al correo.
+    const CONFIG = {
+      // Pega aquí la URL del Web App de Google Apps Script para guardar en Google Sheets.
+      hoja: "",
+      // Pega aquí la URL normal de la hoja de cálculo para el botón "Abrir hoja de respuestas".
+      hojaWeb: "",
+      correo: "alejandrocardo1001@gmail.com",
+      asunto: "Conexión Empresarial | Encuesta"
+    };
+
+    // Las preguntas se numeran y califican en el orden de este arreglo.
+    const preguntas = [
+      {
+        bloque: "Contrato laboral vs. prestación de servicios",
+        enunciado: "Carolina, contadora externa, atiende a cinco empresas, usa su propio software y fija su agenda. Cada mes se reúne con el gerente de una de ellas para acordar fechas de entrega y revisar avances. ¿Qué contrato le corresponde con esa empresa?",
+        opciones: [
+          "Contrato de trabajo, porque se reúne periódicamente con el gerente.",
+          "Prestación de servicios, porque reunirse para coordinar entregas no es subordinación.",
+          "Contrato de trabajo, porque recibe un pago mensual.",
+          "Cualquiera de los dos, según el nombre que las partes le pongan al contrato."
+        ],
+        correcta: 1,
+        explicacion: "Carolina actúa con autonomía: atiende varios clientes, usa sus propias herramientas y decide su agenda. Coordinar entregas con el gerente es propio de la prestación de servicios, no de la subordinación. Tampoco el pago mensual ni el nombre del contrato cambian su naturaleza."
+      },
+      {
+        bloque: "Contrato laboral vs. prestación de servicios",
+        enunciado: "Una empresa firma un contrato de «prestación de servicios» con una persona que cumple horario fijo, recibe órdenes sobre cómo hacer cada tarea y trabaja con los equipos de la empresa. Si surge una demanda, ¿qué pesa más?",
+        opciones: [
+          "Lo que dice el contrato firmado, porque las partes lo acordaron libremente.",
+          "Lo que ocurrió en la práctica: por la primacía de la realidad (art. 53 de la Constitución) puede declararse un contrato de trabajo.",
+          "Lo que decida la DIAN al revisar las facturas del contratista.",
+          "Nada, porque la persona perdió el derecho a reclamar al firmar un contrato civil."
+        ],
+        correcta: 1,
+        explicacion: "La primacía de la realidad (art. 53 de la Constitución Política) hace prevalecer lo que sucede en la ejecución del contrato sobre su forma o denominación. Horario fijo, órdenes sobre la forma de trabajar y uso de equipos de la empresa son indicios de subordinación, por lo que puede declararse un contrato de trabajo."
+      },
+      {
+        bloque: "Cómo escalar tu empresa y negociar con clientes",
+        enunciado: "¿Cuál es la condición más importante antes de intentar escalar una empresa de servicios?",
+        opciones: [
+          "Contratar más personal lo antes posible para atender más clientes.",
+          "Invertir primero en publicidad para aumentar las ventas.",
+          "Tener procesos documentados y repetibles que funcionen sin depender del dueño.",
+          "Bajar los precios para captar más volumen de clientes."
+        ],
+        correcta: 2,
+        explicacion: "Escalar es crecer sin que los costos y el caos crezcan al mismo ritmo. Si el negocio depende de que el dueño lo haga todo, más ventas solo significan más desorden. Con procesos claros y repetibles, cada nuevo cliente se atiende con la misma calidad y el equipo puede crecer de forma ordenada. Contratar, pautar o bajar precios sin esa base amplifica los problemas en lugar de resolverlos."
+      },
+      {
+        bloque: "Cómo escalar tu empresa y negociar con clientes",
+        enunciado: "Un cliente potencial dice: «Tu propuesta me parece muy cara». ¿Cuál es la mejor primera reacción?",
+        opciones: [
+          "Ofrecer de inmediato un descuento para no perder la venta.",
+          "Preguntar qué está comparando y qué resultado espera, para reencuadrar la conversación en torno al valor.",
+          "Defender el precio explicando cuánto cuestan tus costos internos.",
+          "Terminar la reunión y darle tiempo para que lo piense."
+        ],
+        correcta: 1,
+        explicacion: "«Caro» casi nunca es solo un tema de precio: suele ser una percepción de valor, una comparación con otra oferta o una duda sobre el resultado. Hacer preguntas permite entender la objeción real y mostrar cómo tu servicio resuelve su problema. Descontar de inmediato debilita tu posición y tu margen, y hablar de tus costos no le importa al cliente: a él le importan sus resultados."
+      },
+      {
+        bloque: "Cómo funciona el flujo de caja",
+        enunciado: "II. Pregunta 1. Un negocio factura $100 millones en ventas y paga $70 millones en costos y gastos. Sus clientes pagan a 90 días, así que en el mes solo le entraron $40 millones. ¿Cuál es su situación?",
+        opciones: [
+          "No tiene utilidad, porque todavía no ha cobrado todas sus ventas.",
+          "Tiene utilidad de $30 millones y también $30 millones disponibles en el banco.",
+          "Tiene utilidad contable de $30 millones, pero en caja le faltan $30 millones.",
+          "Tiene pérdida contable de $30 millones, porque en caja salió más de lo que entró."
+        ],
+        correcta: 2,
+        explicacion: "La utilidad contable se calcula con lo facturado menos los costos y gastos del periodo: $100 - $70 = $30 millones, sin importar cuándo se cobre. El flujo de caja es distinto: en el mes entraron $40 millones y salieron $70 millones, por lo que al negocio le faltan $30 millones en caja. Vender no es lo mismo que cobrar."
+      },
+      {
+        bloque: "Cómo funciona el flujo de caja",
+        enunciado: "II. Pregunta 2. En el ejemplo de tres meses, diciembre es el mes en que más se cobra ($90 millones), pero el negocio cierra con el saldo más bajo ($5 millones). ¿Por qué?",
+        opciones: [
+          "Porque en diciembre coinciden la prima, impuestos más altos y las cuotas fijas, y los pagos del mes ($99 millones) superan a los cobros ($90 millones).",
+          "Porque en diciembre los clientes dejaron de pagar y los cobros bajaron frente a noviembre.",
+          "Porque los impuestos solo se pagan en diciembre y el resto del año no hay salidas por ese concepto.",
+          "Porque el saldo final no depende de los pagos del mes, sino de lo que se vendió."
+        ],
+        correcta: 0,
+        explicacion: "El saldo de caja depende de los cobros menos los pagos de cada mes, no solo de lo que se facturó. En diciembre se cobraron $90 millones, pero se pagaron $99 millones: prima, impuestos más altos y cuotas fijas se concentraron en ese mes. Por eso, siendo el mes de mayores cobros, terminó con el saldo más bajo."
+      }
+    ];
+
+    const letras = ["A", "B", "C", "D", "E", "F"];
+    const lista = document.getElementById("lista");
+    const formulario = document.getElementById("formulario");
+    const resultado = document.getElementById("resultado");
+    const progreso = document.getElementById("progreso");
+    const formularioEnvio = document.getElementById("formulario-envio");
+    const estado = document.getElementById("estado");
+    const datos = document.getElementById("datos");
+    const datosJson = document.getElementById("datos-json");
+    const mejora = document.getElementById("mejora");
+    const contador = document.getElementById("contador");
+
+    function renderizar() {
+      progreso.textContent = `${preguntas.length} preguntas · elige una respuesta por caso`;
+    }
+
+    function comprobar(evento) {
+      evento.preventDefault();
+      let aciertos = 0;
+      let sinResponder = 0;
+
+      preguntas.forEach((q, i) => {
+        const seleccionada = formulario.querySelector(`input[name="p${i}"]:checked`);
+        const articulo = document.getElementById(`pregunta-${i}`);
+
+        articulo.querySelectorAll(".opcion").forEach(opcion => {
+          opcion.classList.remove("correcta", "incorrecta");
+        });
+
+        document.getElementById(`explicacion-${i}`).hidden = false;
+
+        if (!seleccionada) {
+          sinResponder++;
+          articulo.querySelector(".opcion[data-opcion='" + q.correcta + "']").classList.add("correcta");
+          return;
+        }
+
+        const valor = Number(seleccionada.value);
+        articulo.querySelector(`.opcion[data-opcion="${q.correcta}"]`).classList.add("correcta");
+        if (valor === q.correcta) {
+          aciertos++;
+        } else {
+          articulo.querySelector(`.opcion[data-opcion="${valor}"]`).classList.add("incorrecta");
+        }
+      });
+
+      resultado.hidden = false;
+      document.getElementById("resultado-titulo").textContent =
+        `Obtuviste ${aciertos} de ${preguntas.length} respuestas correctas`;
+      document.getElementById("resultado-texto").textContent = sinResponder
+        ? `Te faltó responder ${sinResponder} ${sinResponder === 1 ? "pregunta" : "preguntas"}. Revisa las explicaciones y vuelve a intentarlo.`
+        : "Revisa las explicaciones de cada caso para confirmar por qué esa es la respuesta correcta.";
+    }
+
+    function obtenerRespuestas() {
+      return preguntas.map((q, i) => {
+        const valor = Number(formulario.querySelector(`input[name="p${i}"]:checked`)?.value);
+        const respondida = !Number.isNaN(valor);
+        return {
+          numero: i + 1,
+          bloque: q.bloque,
+          pregunta: q.enunciado,
+          respuesta: respondida ? letras[valor] : null,
+          correcta: letras[q.correcta],
+          esCorrecta: respondida && valor === q.correcta
+        };
+      });
+    }
+
+    function textoLegible(payload) {
+      const lineas = payload.respuestas.map(r =>
+        `${r.numero}. ${r.bloque}\n   ${r.pregunta}\n   Elegida: ${r.respuesta ?? "sin responder"} | Correcta: ${r.correcta} ${r.esCorrecta ? "✔" : "✘"}`
+      );
+      return [
+        `Evento: ${payload.evento || "Conexión Empresarial"}`,
+        `Puntaje: ${payload.puntaje}`,
+        `Nombre: ${payload.nombre || "Anónimo"}`,
+        `Celular: ${payload.numero || "(sin celular)"}`,
+        `Correo: ${payload.correo || "(sin correo)"}`,
+        `Calificación: ${payload.calificacion}/5`,
+        `Mejora propuesta: ${payload.mejora || "(sin comentario)"}`,
+        "",
+        "Respuestas:",
+        ...lineas
+      ].join("\n");
+    }
+
+    const CLAVE = "eventosPranhaRespuestas";
+
+    function obtenerGuardadas() {
+      try {
+        return JSON.parse(localStorage.getItem(CLAVE) || "[]");
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function esc(texto) {
+      return String(texto ?? "").replace(/[&<>"']/g, car => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[car]);
+    }
+
+    function actualizarPanel() {
+      const guardadas = obtenerGuardadas();
+      document.getElementById("total-guardadas").textContent = guardadas.length;
+      const lista = document.getElementById("lista-guardadas");
+
+      if (!guardadas.length) {
+        lista.innerHTML = '<p class="ayuda">Todavía no hay respuestas guardadas.</p>';
+        return;
+      }
+
+      lista.innerHTML = `
+        <table>
+          <thead><tr><th>#</th><th>Fecha</th><th>Nombre</th><th>Celular</th><th>Puntaje</th><th>Calificación</th><th>Mejora propuesta</th></tr></thead>
+          <tbody>
+            ${guardadas.map((r, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td>${esc(new Date(r.fecha).toLocaleString())}</td>
+                <td>${esc(r.nombre)}</td>
+                <td>${esc(r.numero)}</td>
+                <td>${esc(r.puntaje)}</td>
+                <td>${esc(r.calificacion)}/5</td>
+                <td>${esc(r.mejora)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function guardarLocal(payload) {
+      const actuales = obtenerGuardadas();
+      actuales.push(payload);
+      localStorage.setItem(CLAVE, JSON.stringify(actuales));
+      actualizarPanel();
+    }
+
+    function csvDe(filas) {
+      return "\uFEFF" + filas.map(fila =>
+        fila.map(valor => `"${String(valor ?? "").replace(/"/g, '""')}"`).join(",")
+      ).join("\r\n");
+    }
+
+    function descargarCsv(filas, nombre) {
+      const url = URL.createObjectURL(new Blob([csvDe(filas)], { type: "text/csv;charset=utf-8" }));
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = nombre;
+      enlace.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function enviar(payload) {
+      const legible = textoLegible(payload);
+
+      // 1) Google Sheets: POST oculto en un iframe, sin CORS ni confirmaciones por correo.
+      if (CONFIG.hoja) {
+        const iframe = document.createElement("iframe");
+        iframe.name = "guardar-respuestas";
+        iframe.style.display = "none";
+        document.body.appendChild(iframe);
+
+        const formulario = document.createElement("form");
+        formulario.method = "POST";
+        formulario.action = CONFIG.hoja;
+        formulario.target = iframe.name;
+
+        const campo = document.createElement("input");
+        campo.type = "hidden";
+        campo.name = "data";
+        campo.value = JSON.stringify(payload);
+        formulario.appendChild(campo);
+
+        document.body.appendChild(formulario);
+        formulario.submit();
+        formulario.remove();
+        setTimeout(() => iframe.remove(), 5000);
+        return;
+      }
+
+      // 2) Respaldo: FormSubmit con POST nativo (el endpoint AJAX no responde).
+      const campos = {
+        "_subject": `${CONFIG.asunto} | ${payload.puntaje} | ${payload.nombre || "Anónimo"}`,
+        "_captcha": "false",
+        "_template": "table",
+        "nombre": payload.nombre || "Anónimo",
+        "celular": payload.numero || "(sin celular)",
+        "correo": payload.correo || "(sin correo)",
+        "puntaje": payload.puntaje,
+        "calificacion": `${payload.calificacion}/5`,
+        "mejora": payload.mejora || "(sin comentario)",
+        "respuestas": legible
+      };
+
+      const iframe = document.createElement("iframe");
+      iframe.name = "guardar-respuestas-correo";
+      iframe.style.display = "none";
+      document.body.appendChild(iframe);
+
+      const formulario = document.createElement("form");
+      formulario.method = "POST";
+      formulario.action = `https://formsubmit.co/${CONFIG.correo.trim()}`;
+      formulario.target = iframe.name;
+      Object.entries(campos).forEach(([nombre, valor]) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = nombre;
+        input.value = valor;
+        formulario.appendChild(input);
+      });
+      document.body.appendChild(formulario);
+      formulario.submit();
+      formulario.remove();
+      setTimeout(() => iframe.remove(), 5000);
+    }
+
+    function actualizarContador() {
+      contador.textContent = `${mejora.value.length} / 500 caracteres`;
+    }
+
+    mejora.addEventListener("input", actualizarContador);
+
+    formularioEnvio.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+
+      const respuestas = obtenerRespuestas();
+      const aciertos = respuestas.filter(r => r.esCorrecta).length;
+      const payload = {
+        evento: "Conexión Empresarial",
+        fecha: new Date().toISOString(),
+        puntaje: `${aciertos}/${preguntas.length}`,
+        nombre: document.getElementById("nombre").value.trim(),
+        numero: document.getElementById("numero").value.trim(),
+        correo: document.getElementById("correo").value.trim(),
+        calificacion: Number(formularioEnvio.querySelector('input[name="calificacion"]:checked')?.value || 0),
+        mejora: document.getElementById("mejora").value.trim(),
+        respuestas
+      };
+
+      guardarLocal(payload);
+      estado.hidden = false;
+      datos.hidden = false;
+      datosJson.textContent = JSON.stringify(payload, null, 2);
+
+      if (!CONFIG.hoja && !CONFIG.correo) {
+        estado.className = "estado";
+        estado.textContent = "Vista previa: configura CONFIG.hoja o CONFIG.correo para guardar las respuestas.";
+        return;
+      }
+
+      estado.className = "estado";
+      estado.textContent = "Guardando...";
+      try {
+        await enviar(payload);
+        estado.className = "estado ok";
+        estado.textContent = CONFIG.hoja
+          ? "¡Enviado! Revisa la hoja de respuestas. Gracias por tus comentarios."
+          : "¡Enviado! Tus respuestas quedaron registradas. Gracias por tus comentarios.";
+      } catch (error) {
+        estado.className = "estado error";
+        estado.textContent = `No se pudo guardar (${error.message}). Copia la vista previa y envíala manualmente.`;
+      }
+    });
+
+    document.getElementById("copiar").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(datosJson.textContent);
+        estado.hidden = false;
+        estado.className = "estado ok";
+        estado.textContent = "Respuestas copiadas al portapapeles.";
+      } catch {
+        estado.hidden = false;
+        estado.className = "estado";
+        estado.textContent = "Selecciona el texto de la vista previa y cópialo manualmente.";
+      }
+    });
+
+    document.getElementById("descargar").addEventListener("click", () => {
+      const actuales = obtenerGuardadas();
+      const ultimo = actuales[actuales.length - 1];
+      if (!ultimo) return;
+      descargarCsv([
+        ["Evento", "Fecha", "Nombre", "Celular", "Correo", "Calificación", "Puntaje", "Mejora", "Respuestas"],
+        [ultimo.evento || "Conexión Empresarial", ultimo.fecha, ultimo.nombre, ultimo.numero, ultimo.correo, `${ultimo.calificacion}/5`, ultimo.puntaje, ultimo.mejora,
+          ultimo.respuestas.map(r => `${r.numero}:${r.respuesta ?? "-"}/${r.correcta}${r.esCorrecta ? " OK" : " ERROR"}`).join(" | ")]
+      ], "respuesta-conexion-empresarial.csv");
+    });
+
+    function alternarOrganizador() {
+      const panel = document.getElementById("organizador");
+      panel.hidden = !panel.hidden;
+      if (!panel.hidden) {
+        actualizarPanel();
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    document.getElementById("ver-organizador").addEventListener("click", alternarOrganizador);
+    document.getElementById("ver-organizador-encuesta").addEventListener("click", alternarOrganizador);
+
+    function exportarTodas() {
+      const guardadas = obtenerGuardadas();
+      if (!guardadas.length) {
+        alert("Todavía no hay respuestas guardadas en este dispositivo.");
+        return;
+      }
+      descargarCsv([
+        ["Evento", "Fecha", "Nombre", "Celular", "Correo", "Calificación", "Puntaje", "Mejora", "Respuestas"],
+        ...guardadas.map(r => [
+          r.evento || "Conexión Empresarial",
+          r.fecha, r.nombre, r.numero, r.correo, `${r.calificacion}/5`, r.puntaje, r.mejora,
+          (r.respuestas || []).map(x => `${x.numero}:${x.respuesta ?? "-"}/${x.correcta}${x.esCorrecta ? " OK" : " ERROR"}`).join(" | ")
+        ])
+      ], "respuestas-conexion-empresarial.csv");
+    }
+
+    document.getElementById("exportar-todas").addEventListener("click", exportarTodas);
+    document.getElementById("descargar-encuesta").addEventListener("click", exportarTodas);
+
+    document.getElementById("borrar-todas").addEventListener("click", () => {
+      if (!confirm("¿Borrar todas las respuestas guardadas en este dispositivo?")) return;
+      localStorage.removeItem(CLAVE);
+      actualizarPanel();
+    });
+
+    function reiniciar() {
+      formulario.reset();
+      formularioEnvio.reset();
+      resultado.hidden = true;
+      estado.hidden = true;
+      datos.hidden = true;
+      lista.querySelectorAll(".opcion").forEach(opcion => opcion.classList.remove("correcta", "incorrecta"));
+      lista.querySelectorAll(".explicacion").forEach(texto => { texto.hidden = true; });
+      actualizarContador();
+    }
+
+    formulario.addEventListener("submit", comprobar);
+    document.getElementById("reiniciar").addEventListener("click", reiniciar);
+
+    if (CONFIG.hojaWeb) {
+      const abrirHoja = document.getElementById("abrir-hoja");
+      abrirHoja.href = CONFIG.hojaWeb;
+      abrirHoja.hidden = false;
+    }
+
+    if (location.hash === "#gracias") {
+      resultado.hidden = false;
+      document.getElementById("resultado-titulo").textContent = "¡Respuestas enviadas!";
+      document.getElementById("resultado-texto").textContent =
+        "Gracias por participar y por tus comentarios. Nos vemos en el próximo evento.";
+      try {
+        history.replaceState(null, "", location.pathname + location.search);
+      } catch (error) {
+        // En file:// algunos navegadores no permiten limpiar el hash.
+      }
+      resultado.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    actualizarContador();
+    actualizarPanel();
+    renderizar();
+  </script>
+</body>
+</html>
