@@ -32,25 +32,35 @@
       color: var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.55;
-      padding: 32px 16px;
+      padding: 0;
     }
 
     .quiz {
       max-width: 820px;
       margin: 0 auto;
+      padding: 32px 16px;
     }
 
     .hero {
       position: relative;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
       background:
         radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.16) 0, rgba(255, 255, 255, 0) 42%),
         linear-gradient(140deg, #17327a 0%, #2f5fd0 58%, #4a7ef0 100%);
       color: #fff;
-      border-radius: 22px;
-      padding: 40px 36px 30px;
-      margin-bottom: 34px;
-      box-shadow: 0 20px 44px rgba(23, 50, 122, 0.24);
+      border-radius: 0;
+      padding: clamp(48px, 8vh, 96px) 24px;
+      margin: 0;
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
     }
 
     .hero::after {
@@ -75,16 +85,16 @@
     }
 
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.1;
-      margin: 0 0 14px;
-      letter-spacing: -0.02em;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      line-height: 1.05;
+      margin: 0 0 16px;
+      letter-spacing: -0.03em;
     }
 
     .hero .bajada {
       color: rgba(255, 255, 255, 0.86);
-      font-size: 1.05rem;
-      max-width: 660px;
+      font-size: 1.1rem;
+      max-width: 680px;
       margin: 0;
     }
 
@@ -220,10 +230,10 @@
 
     @media (max-width: 620px) {
       .hero {
-        padding: 30px 22px 24px;
-        border-radius: 18px;
+        padding: 40px 20px;
       }
 
+      .hero h1 { font-size: clamp(2.1rem, 10vw, 2.8rem); }
       .hero-datos { grid-template-columns: 1fr; }
       .hero-acciones .boton { width: 100%; }
     }
@@ -561,8 +571,8 @@
   </style>
 </head>
 <body>
-  <main class="quiz">
-    <header class="hero">
+  <header class="hero">
+    <div class="hero-inner">
       <span class="etiqueta">Conexión Empresarial · 3 de diciembre</span>
       <h1>Conexión Empresarial</h1>
       <p class="bajada">Una jornada para enriquecernos con información valiosa que todo empresario o empleado debe tener presente para hacer cumplir sus deberes y derechos. Además, finanzas y ventas.</p>
@@ -613,8 +623,10 @@
           Gabriel Rico Cano
         </a>
       </div>
-    </header>
+    </div>
+  </header>
 
+  <main class="quiz">
     <section id="quiz">
       <div class="seccion-cabecera">
         <span class="etiqueta">Quiz de la audiencia</span>
@@ -850,32 +862,12 @@
 
         <div class="controles">
           <button type="submit" class="primario">Enviar respuestas y comentarios</button>
-          <button type="button" class="secundario" id="descargar-encuesta">Descargar respuestas (CSV)</button>
-          <button type="button" class="secundario" id="ver-organizador-encuesta">Ver respuestas guardadas</button>
         </div>
 
-        <p class="nota">Tus respuestas también quedan guardadas en este dispositivo. Si se usa el respaldo por correo, revisa Gmail (también Spam/Promociones) y confirma el correo de FormSubmit la primera vez.</p>
+        <p class="nota">Usaremos tus respuestas para preparar los próximos encuentros de la comunidad.</p>
 
         <p class="estado" id="estado" role="status" aria-live="polite" hidden></p>
-
-        <div class="datos" id="datos" hidden>
-          <p>Vista previa de lo que se envió:</p>
-          <pre id="datos-json"></pre>
-          <button type="button" class="secundario" id="copiar">Copiar respuestas</button>
-          <button type="button" class="secundario" id="descargar">Descargar CSV</button>
-        </div>
       </form>
-    </section>
-
-    <section class="organizador" id="organizador" hidden>
-      <h2>Panel del organizador</h2>
-      <p class="ayuda">Respuestas guardadas en este dispositivo: <strong id="total-guardadas">0</strong>. Al final del evento, exporta el CSV.</p>
-      <div class="controles">
-        <button type="button" class="primario" id="exportar-todas">Exportar todas (CSV)</button>
-        <button type="button" class="secundario" id="borrar-todas">Borrar todo</button>
-        <a class="boton secundario" id="abrir-hoja" href="#" target="_blank" rel="noopener" hidden>Abrir hoja de respuestas</a>
-      </div>
-      <div class="listado" id="lista-guardadas"></div>
     </section>
 
     <footer class="pie">
@@ -888,10 +880,7 @@
         &nbsp;·&nbsp;
         <a href="https://www.instagram.com/soy_gabrielrico/" target="_blank" rel="noopener">Gabriel Rico Cano</a>
       </p>
-      <p>
-        <button type="button" class="enlace" id="ver-organizador">Área del organizador</button>
-        &nbsp;·&nbsp; Conexión Empresarial · 3 de diciembre de 2026.
-      </p>
+      <p>Conexión Empresarial · 3 de diciembre de 2026.</p>
     </footer>
   </main>
 
@@ -902,8 +891,6 @@
     const CONFIG = {
       // Pega aquí la URL del Web App de Google Apps Script para guardar en Google Sheets.
       hoja: "",
-      // Pega aquí la URL normal de la hoja de cálculo para el botón "Abrir hoja de respuestas".
-      hojaWeb: "",
       correo: "alejandrocardo1001@gmail.com",
       asunto: "Conexión Empresarial | Encuesta"
     };
@@ -991,8 +978,6 @@
     const progreso = document.getElementById("progreso");
     const formularioEnvio = document.getElementById("formulario-envio");
     const estado = document.getElementById("estado");
-    const datos = document.getElementById("datos");
-    const datosJson = document.getElementById("datos-json");
     const mejora = document.getElementById("mejora");
     const contador = document.getElementById("contador");
 
@@ -1081,62 +1066,10 @@
       }
     }
 
-    function esc(texto) {
-      return String(texto ?? "").replace(/[&<>"']/g, car => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[car]);
-    }
-
-    function actualizarPanel() {
-      const guardadas = obtenerGuardadas();
-      document.getElementById("total-guardadas").textContent = guardadas.length;
-      const lista = document.getElementById("lista-guardadas");
-
-      if (!guardadas.length) {
-        lista.innerHTML = '<p class="ayuda">Todavía no hay respuestas guardadas.</p>';
-        return;
-      }
-
-      lista.innerHTML = `
-        <table>
-          <thead><tr><th>#</th><th>Fecha</th><th>Nombre</th><th>Celular</th><th>Puntaje</th><th>Calificación</th><th>Mejora propuesta</th></tr></thead>
-          <tbody>
-            ${guardadas.map((r, i) => `
-              <tr>
-                <td>${i + 1}</td>
-                <td>${esc(new Date(r.fecha).toLocaleString())}</td>
-                <td>${esc(r.nombre)}</td>
-                <td>${esc(r.numero)}</td>
-                <td>${esc(r.puntaje)}</td>
-                <td>${esc(r.calificacion)}/5</td>
-                <td>${esc(r.mejora)}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      `;
-    }
-
     function guardarLocal(payload) {
       const actuales = obtenerGuardadas();
       actuales.push(payload);
       localStorage.setItem(CLAVE, JSON.stringify(actuales));
-      actualizarPanel();
-    }
-
-    function csvDe(filas) {
-      return "\uFEFF" + filas.map(fila =>
-        fila.map(valor => `"${String(valor ?? "").replace(/"/g, '""')}"`).join(",")
-      ).join("\r\n");
-    }
-
-    function descargarCsv(filas, nombre) {
-      const url = URL.createObjectURL(new Blob([csvDe(filas)], { type: "text/csv;charset=utf-8" }));
-      const enlace = document.createElement("a");
-      enlace.href = url;
-      enlace.download = nombre;
-      enlace.click();
-      URL.revokeObjectURL(url);
     }
 
     function enviar(payload) {
@@ -1228,88 +1161,23 @@
 
       guardarLocal(payload);
       estado.hidden = false;
-      datos.hidden = false;
-      datosJson.textContent = JSON.stringify(payload, null, 2);
 
       if (!CONFIG.hoja && !CONFIG.correo) {
-        estado.className = "estado";
-        estado.textContent = "Vista previa: configura CONFIG.hoja o CONFIG.correo para guardar las respuestas.";
+        estado.className = "estado ok";
+        estado.textContent = "¡Gracias! Tus respuestas quedaron guardadas en este dispositivo.";
         return;
       }
 
       estado.className = "estado";
-      estado.textContent = "Guardando...";
+      estado.textContent = "Enviando...";
       try {
         await enviar(payload);
         estado.className = "estado ok";
-        estado.textContent = CONFIG.hoja
-          ? "¡Enviado! Revisa la hoja de respuestas. Gracias por tus comentarios."
-          : "¡Enviado! Tus respuestas quedaron registradas. Gracias por tus comentarios.";
+        estado.textContent = "¡Gracias! Tus respuestas quedaron registradas.";
       } catch (error) {
         estado.className = "estado error";
-        estado.textContent = `No se pudo guardar (${error.message}). Copia la vista previa y envíala manualmente.`;
+        estado.textContent = "No se pudo enviar, pero tus respuestas quedaron guardadas en este dispositivo.";
       }
-    });
-
-    document.getElementById("copiar").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(datosJson.textContent);
-        estado.hidden = false;
-        estado.className = "estado ok";
-        estado.textContent = "Respuestas copiadas al portapapeles.";
-      } catch {
-        estado.hidden = false;
-        estado.className = "estado";
-        estado.textContent = "Selecciona el texto de la vista previa y cópialo manualmente.";
-      }
-    });
-
-    document.getElementById("descargar").addEventListener("click", () => {
-      const actuales = obtenerGuardadas();
-      const ultimo = actuales[actuales.length - 1];
-      if (!ultimo) return;
-      descargarCsv([
-        ["Evento", "Fecha", "Nombre", "Celular", "Correo", "Calificación", "Puntaje", "Mejora", "Respuestas"],
-        [ultimo.evento || "Conexión Empresarial", ultimo.fecha, ultimo.nombre, ultimo.numero, ultimo.correo, `${ultimo.calificacion}/5`, ultimo.puntaje, ultimo.mejora,
-          ultimo.respuestas.map(r => `${r.numero}:${r.respuesta ?? "-"}/${r.correcta}${r.esCorrecta ? " OK" : " ERROR"}`).join(" | ")]
-      ], "respuesta-conexion-empresarial.csv");
-    });
-
-    function alternarOrganizador() {
-      const panel = document.getElementById("organizador");
-      panel.hidden = !panel.hidden;
-      if (!panel.hidden) {
-        actualizarPanel();
-        panel.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-
-    document.getElementById("ver-organizador").addEventListener("click", alternarOrganizador);
-    document.getElementById("ver-organizador-encuesta").addEventListener("click", alternarOrganizador);
-
-    function exportarTodas() {
-      const guardadas = obtenerGuardadas();
-      if (!guardadas.length) {
-        alert("Todavía no hay respuestas guardadas en este dispositivo.");
-        return;
-      }
-      descargarCsv([
-        ["Evento", "Fecha", "Nombre", "Celular", "Correo", "Calificación", "Puntaje", "Mejora", "Respuestas"],
-        ...guardadas.map(r => [
-          r.evento || "Conexión Empresarial",
-          r.fecha, r.nombre, r.numero, r.correo, `${r.calificacion}/5`, r.puntaje, r.mejora,
-          (r.respuestas || []).map(x => `${x.numero}:${x.respuesta ?? "-"}/${x.correcta}${x.esCorrecta ? " OK" : " ERROR"}`).join(" | ")
-        ])
-      ], "respuestas-conexion-empresarial.csv");
-    }
-
-    document.getElementById("exportar-todas").addEventListener("click", exportarTodas);
-    document.getElementById("descargar-encuesta").addEventListener("click", exportarTodas);
-
-    document.getElementById("borrar-todas").addEventListener("click", () => {
-      if (!confirm("¿Borrar todas las respuestas guardadas en este dispositivo?")) return;
-      localStorage.removeItem(CLAVE);
-      actualizarPanel();
     });
 
     function reiniciar() {
@@ -1317,7 +1185,6 @@
       formularioEnvio.reset();
       resultado.hidden = true;
       estado.hidden = true;
-      datos.hidden = true;
       lista.querySelectorAll(".opcion").forEach(opcion => opcion.classList.remove("correcta", "incorrecta"));
       lista.querySelectorAll(".explicacion").forEach(texto => { texto.hidden = true; });
       actualizarContador();
@@ -1326,27 +1193,7 @@
     formulario.addEventListener("submit", comprobar);
     document.getElementById("reiniciar").addEventListener("click", reiniciar);
 
-    if (CONFIG.hojaWeb) {
-      const abrirHoja = document.getElementById("abrir-hoja");
-      abrirHoja.href = CONFIG.hojaWeb;
-      abrirHoja.hidden = false;
-    }
-
-    if (location.hash === "#gracias") {
-      resultado.hidden = false;
-      document.getElementById("resultado-titulo").textContent = "¡Respuestas enviadas!";
-      document.getElementById("resultado-texto").textContent =
-        "Gracias por participar y por tus comentarios. Nos vemos en el próximo evento.";
-      try {
-        history.replaceState(null, "", location.pathname + location.search);
-      } catch (error) {
-        // En file:// algunos navegadores no permiten limpiar el hash.
-      }
-      resultado.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
     actualizarContador();
-    actualizarPanel();
     renderizar();
   </script>
 </body>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel del organizador | Conexión Empresarial</title>
+  <style>
+    :root {
+      --bg: #f2f5fb;
+      --card: #ffffff;
+      --ink: #1c2b3a;
+      --muted: #5c6b7a;
+      --line: #dce3ec;
+      --brand: #2f5fd0;
+      --brand-dark: #1f449e;
+      --bad: #b53434;
+      --bad-bg: #fdecec;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(160deg, #eaf0fb 0%, var(--bg) 45%, #eef2f7 100%);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      padding: 32px 16px;
+    }
+
+    .panel {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .cabecera {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .etiqueta {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: #e3ebff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.4rem);
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+
+    .bajada {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .tarjeta {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(31, 68, 158, 0.06);
+    }
+
+    .acceso {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .acceso h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+
+    .acceso p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .campo {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .campo label {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .campo input {
+      font: inherit;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .campo input:focus-visible {
+      outline: 3px solid rgba(47, 95, 208, 0.3);
+      outline-offset: 1px;
+    }
+
+    .error {
+      color: var(--bad);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 12px 0 0;
+    }
+
+    button,
+    .boton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font: inherit;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 11px 18px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    button:active,
+    .boton:active { transform: translateY(1px); }
+
+    button:focus-visible,
+    .boton:focus-visible {
+      outline: 3px solid rgba(47, 95, 208, 0.4);
+      outline-offset: 2px;
+    }
+
+    .primario {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .primario:hover { background: var(--brand-dark); }
+
+    .secundario {
+      background: #fff;
+      color: var(--brand);
+      border-color: var(--line);
+    }
+
+    .secundario:hover { background: #f7faff; }
+
+    .peligro {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border-color: #f3c4c4;
+    }
+
+    .peligro:hover { background: #fbdcdc; }
+
+    .barra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .barra h2 {
+      margin: 0 0 2px;
+      font-size: 1.25rem;
+    }
+
+    .barra p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .barra strong { color: var(--ink); }
+
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .aviso {
+      background: #f4f7fd;
+      border-left: 4px solid var(--brand);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: #34455a;
+      font-size: 0.9rem;
+      margin: 0 0 16px;
+    }
+
+    .tabla-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 900px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #f8fafe;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    tbody tr:hover { background: #fafcff; }
+
+    details summary {
+      cursor: pointer;
+      color: var(--brand);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .detalle {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .vacio {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .pie {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 22px;
+    }
+
+    .pie a {
+      color: var(--brand);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .pie a:hover { text-decoration: underline; }
+
+    .nota {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 620px) {
+      body { padding: 24px 12px; }
+      .tarjeta { padding: 20px 16px; }
+      .acciones { width: 100%; }
+      .acciones .boton,
+      .acciones button { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <header class="cabecera">
+      <span class="etiqueta">Conexión Empresarial</span>
+      <h1>Panel del organizador</h1>
+      <p class="bajada">Consulta y exporta las respuestas guardadas en este dispositivo.</p>
+    </header>
+
+    <section class="tarjeta acceso" id="acceso">
+      <h2>Acceso del organizador</h2>
+      <p>Ingresa el código para ver las respuestas.</p>
+      <form id="form-acceso">
+        <div class="campo">
+          <label for="codigo">Código de acceso</label>
+          <input type="password" id="codigo" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="primario">Entrar</button>
+      </form>
+      <p class="error" id="error-acceso" role="alert" hidden>El código no es correcto. Inténtalo de nuevo.</p>
+      <p class="nota">Este código es una barrera de privacidad, no una medida de seguridad real.</p>
+    </section>
+
+    <section class="tarjeta" id="panel" hidden>
+      <div class="barra">
+        <div>
+          <h2>Respuestas guardadas</h2>
+          <p>Total en este dispositivo: <strong id="total">0</strong></p>
+        </div>
+        <div class="acciones">
+          <button type="button" class="primario" id="exportar">Exportar CSV</button>
+          <button type="button" class="secundario" id="actualizar">Actualizar</button>
+          <button type="button" class="peligro" id="borrar">Borrar todo</button>
+          <a class="boton secundario" id="abrir-hoja" href="#" target="_blank" rel="noopener" hidden>Abrir hoja de respuestas</a>
+          <button type="button" class="secundario" id="salir">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <p class="aviso">Estas respuestas están guardadas en este dispositivo. Para ver las de todos los equipos, abre la hoja de Google.</p>
+
+      <div class="tabla-wrap" id="tabla"></div>
+
+      <p class="pie"><a href="./">Volver a la página del evento</a></p>
+    </section>
+  </main>
+
+  <script>
+    const CONFIG = {
+      codigo: "conexion2026",
+      // Pega aquí la URL normal de la hoja de cálculo para habilitar el botón.
+      hojaWeb: ""
+    };
+
+    const CLAVE = "eventosPranhaRespuestas";
+    const SESION = "conexionEmpresarialAdmin";
+
+    const acceso = document.getElementById("acceso");
+    const panel = document.getElementById("panel");
+    const formAcceso = document.getElementById("form-acceso");
+    const codigo = document.getElementById("codigo");
+    const errorAcceso = document.getElementById("error-acceso");
+    const tabla = document.getElementById("tabla");
+    const total = document.getElementById("total");
+
+    function obtenerGuardadas() {
+      try {
+        return JSON.parse(localStorage.getItem(CLAVE) || "[]");
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function esc(texto) {
+      return String(texto ?? "").replace(/[&<>"']/g, car => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[car]);
+    }
+
+    function actualizarPanel() {
+      const guardadas = obtenerGuardadas();
+      total.textContent = guardadas.length;
+
+      if (!guardadas.length) {
+        tabla.innerHTML = '<p class="vacio">Todavía no hay respuestas guardadas en este dispositivo.</p>';
+        return;
+      }
+
+      tabla.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Fecha</th>
+              <th>Nombre</th>
+              <th>Celular</th>
+              <th>Correo</th>
+              <th>Calificación</th>
+              <th>Puntaje</th>
+              <th>Mejora propuesta</th>
+              <th>Detalle</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${guardadas.map((r, i) => {
+              const respuestas = (r.respuestas || []).map(x => `
+                <li><strong>${esc(x.numero)}.</strong> ${esc(x.respuesta ?? "sin responder")} / ${esc(x.correcta)} ${x.esCorrecta ? "✔" : "✘"}</li>
+              `).join("");
+              return `
+                <tr>
+                  <td>${i + 1}</td>
+                  <td>${esc(new Date(r.fecha).toLocaleString("es-CO"))}</td>
+                  <td>${esc(r.nombre)}</td>
+                  <td>${esc(r.numero)}</td>
+                  <td>${esc(r.correo)}</td>
+                  <td>${esc(r.calificacion)}/5</td>
+                  <td>${esc(r.puntaje)}</td>
+                  <td>${esc(r.mejora)}</td>
+                  <td>
+                    <details>
+                      <summary>Ver</summary>
+                      <ol class="detalle">${respuestas}</ol>
+                    </details>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function csvDe(filas) {
+      return "\uFEFF" + filas.map(fila =>
+        fila.map(valor => `"${String(valor ?? "").replace(/"/g, '""')}"`).join(",")
+      ).join("\r\n");
+    }
+
+    function descargarCsv(filas, nombre) {
+      const url = URL.createObjectURL(new Blob([csvDe(filas)], { type: "text/csv;charset=utf-8" }));
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = nombre;
+      enlace.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportar() {
+      const guardadas = obtenerGuardadas();
+      if (!guardadas.length) {
+        alert("Todavía no hay respuestas guardadas en este dispositivo.");
+        return;
+      }
+      descargarCsv([
+        ["Evento", "Fecha", "Nombre", "Celular", "Correo", "Calificación", "Puntaje", "Mejora", "Respuestas"],
+        ...guardadas.map(r => [
+          r.evento || "Conexión Empresarial",
+          r.fecha, r.nombre, r.numero, r.correo, `${r.calificacion}/5`, r.puntaje, r.mejora,
+          (r.respuestas || []).map(x => `${x.numero}:${x.respuesta ?? "-"}/${x.correcta}${x.esCorrecta ? " OK" : " ERROR"}`).join(" | ")
+        ])
+      ], "respuestas-conexion-empresarial.csv");
+    }
+
+    function mostrarPanel() {
+      acceso.hidden = true;
+      panel.hidden = false;
+      actualizarPanel();
+
+      if (CONFIG.hojaWeb) {
+        const abrirHoja = document.getElementById("abrir-hoja");
+        abrirHoja.href = CONFIG.hojaWeb;
+        abrirHoja.hidden = false;
+      }
+    }
+
+    formAcceso.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      if (codigo.value.trim() === CONFIG.codigo) {
+        sessionStorage.setItem(SESION, "ok");
+        errorAcceso.hidden = true;
+        mostrarPanel();
+      } else {
+        errorAcceso.hidden = false;
+        codigo.select();
+      }
+    });
+
+    document.getElementById("exportar").addEventListener("click", exportar);
+
+    document.getElementById("actualizar").addEventListener("click", actualizarPanel);
+
+    document.getElementById("borrar").addEventListener("click", () => {
+      if (!confirm("¿Borrar todas las respuestas guardadas en este dispositivo?")) return;
+      localStorage.removeItem(CLAVE);
+      actualizarPanel();
+    });
+
+    document.getElementById("salir").addEventListener("click", () => {
+      sessionStorage.removeItem(SESION);
+      location.reload();
+    });
+
+    if (sessionStorage.getItem(SESION) === "ok") {
+      mostrarPanel();
+    }
+  </script>
+</body>
+</html>

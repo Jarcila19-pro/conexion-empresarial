@@ -1,36 +1,50 @@
-# Conexión Empresarial — Quiz y encuesta
+# Conexión Empresarial — Página y panel del organizador
 
-Página del evento **Conexión Empresarial**, con portada informativa, quiz de 6 preguntas y encuesta de satisfacción.
+Página del evento **Conexión Empresarial**, con portada a pantalla completa, quiz de 6 preguntas y encuesta de satisfacción.
 
 - **Fecha:** jueves 3 de diciembre de 2026
 - **Hora:** 6:30 p. m.
 - **Lugar:** Edificio PRANHA EMPRESARIAL
 
+## Enlaces
+
+| Página | URL |
+|---|---|
+| Página pública | https://jarcila19-pro.github.io/conexion-empresarial/ |
+| Panel del organizador | https://jarcila19-pro.github.io/conexion-empresarial/admin.html |
+
+El panel pide el código **`conexion2026`**. Es una barrera de privacidad, no seguridad real: el código está en el código fuente de la página.
+
 ## Archivos
 
 | Archivo | Para qué sirve |
 |---|---|
-| `index.html` | Página completa (estilos, portada, quiz, encuesta y guardado). No necesita dependencias. |
+| `index.html` | Página pública: portada, quiz, encuesta y envío de respuestas. |
+| `admin.html` | Panel privado del organizador: tabla local, CSV y borrado. |
 | `hoja-de-respuestas.gs` | Script opcional para guardar cada respuesta en una Google Sheet. |
 | `README.md` | Estas instrucciones. |
 
-## Qué incluye la página
+## Página pública
 
-1. **Portada del evento** con fecha, hora, lugar, descripción y botones para ir a la encuesta o al quiz.
+1. **Portada a pantalla completa** con fecha, hora, lugar, descripción y botones para ir a la encuesta o al quiz.
 2. **Redes sociales** de Teclook, Agroup, JP Legal Empresarial y Gabriel Rico Cano.
 3. **Quiz de 6 preguntas** de opción múltiple con explicación de cada respuesta.
-4. **Encuesta de satisfacción** siempre visible: nombre, celular, correo opcional, calificación con estrellas y sugerencias.
-5. **Panel del organizador** para ver las respuestas guardadas en el dispositivo y exportarlas.
+4. **Encuesta de satisfacción**: nombre, celular, correo opcional, calificación con estrellas y sugerencias.
 
-## Uso inmediato
+La página pública **no muestra** botones de descarga, tablas de respuestas ni accesos de administración.
 
-1. Abre `index.html` en el navegador (o súbelo a un hosting estático y abre la URL).
-2. Responde el quiz y pulsa **Comprobar respuestas** para ver el puntaje y las explicaciones.
-3. Completa la **Encuesta de satisfacción** y pulsa **Enviar respuestas y comentarios**.
-4. Para ver lo guardado, pulsa **Ver respuestas guardadas** o el enlace **Área del organizador** al final de la página.
-5. Al terminar el evento, usa **Exportar todas (CSV)** o **Descargar respuestas (CSV)**.
+Cada envío queda guardado en el dispositivo (localStorage) y, si está configurado, también se envía a Google Sheets o al correo de respaldo.
 
-Cada envío queda guardado **en el dispositivo** (localStorage) y se puede descargar como CSV. Si se configura Google Sheets, también queda una fila en la hoja.
+## Panel del organizador
+
+Se entra directamente por `/admin.html`; no hay enlace desde la página pública.
+
+- Pide el código **`conexion2026`**.
+- Muestra las respuestas guardadas **en ese dispositivo**.
+- Permite exportar todo a CSV, actualizar la tabla, borrar todo y cerrar sesión.
+- Cuando configures la hoja, aparece el botón **Abrir hoja de respuestas**.
+
+> La tabla del panel es local: si el evento se hace en varios celulares o computadores, cada uno tendrá sus propias respuestas locales. Para verlas todas juntas, usa Google Sheets.
 
 ## Redes sociales
 
@@ -55,14 +69,24 @@ Permite ver todas las respuestas en un solo lugar, compartirlas y descargarlas c
    - Quién tiene acceso: **Cualquier persona**
    - Autoriza los permisos.
 5. Copia la **URL de la aplicación web** y pégala en `CONFIG.hoja` dentro de `index.html`.
-6. Copia la **URL normal de la hoja** (la de la barra del navegador) y pégala en `CONFIG.hojaWeb` para habilitar el botón **Abrir hoja de respuestas**.
+6. Copia la **URL normal de la hoja** (la de la barra del navegador) y pégala en `CONFIG.hojaWeb` dentro de `admin.html`.
+
+En `index.html`:
 
 ```js
 const CONFIG = {
   hoja: "URL_DEL_WEB_APP",
-  hojaWeb: "URL_DE_LA_HOJA",
   correo: "alejandrocardo1001@gmail.com",
   asunto: "Conexión Empresarial | Encuesta"
+};
+```
+
+En `admin.html`:
+
+```js
+const CONFIG = {
+  codigo: "conexion2026",
+  hojaWeb: "URL_DE_LA_HOJA"
 };
 ```
 
@@ -76,23 +100,21 @@ Si `CONFIG.hoja` está vacío, el formulario envía los datos a `CONFIG.correo` 
 
 ### Opción 3: archivo local
 
-- Las respuestas quedan en el navegador y se descargan en CSV desde la encuesta o desde el panel del organizador.
+- Las respuestas quedan en el navegador y se descargan en CSV desde `admin.html`.
 - Funciona sin internet y sin configuración.
-- Sirve muy bien si el evento se hace en un solo celular, tablet o portátil.
+- Sirve si el evento se hace en un solo celular, tablet o portátil.
 
 ## Prueba rápida antes del evento
 
-1. Abre `index.html` y revisa que la portada muestre **Conexión Empresarial**, la fecha, la hora y **Edificio PRANHA EMPRESARIAL**.
+1. Abre la página pública y revisa que la portada ocupe la primera pantalla, con **Conexión Empresarial**, la fecha, la hora y **Edificio PRANHA EMPRESARIAL**.
 2. Comprueba que los cuatro enlaces de Instagram abran en una pestaña nueva.
-3. Responde el quiz y verifica el puntaje y las explicaciones.
-4. Envía una encuesta de prueba con tu nombre y celular.
-5. Revisa:
-   - el mensaje de confirmación,
-   - la respuesta en **Ver respuestas guardadas**,
-   - la descarga del CSV,
-   - y la fila nueva en Google Sheets (si ya está conectada).
-6. Borra la respuesta de prueba con **Borrar todo** antes de empezar el evento.
-7. Revisa la página en un celular o en una ventana angosta.
+3. Verifica que la página pública no muestre botones de descarga ni el panel del organizador.
+4. Responde el quiz y comprueba el puntaje y las explicaciones.
+5. Envía una encuesta de prueba con tu nombre y celular.
+6. Abre `/admin.html`, ingresa `conexion2026` y revisa la respuesta.
+7. Prueba el CSV, el botón de borrar y el cierre de sesión.
+8. Borra la respuesta de prueba antes de empezar el evento.
+9. Revisa la página en un celular o en una ventana angosta.
 
 ## Contenido del quiz
 
